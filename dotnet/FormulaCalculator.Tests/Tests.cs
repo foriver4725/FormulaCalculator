@@ -237,8 +237,8 @@ namespace foriver4725.FormulaCalculator.Tests
         public static class Calculate_ValidResultCases
         {
             [TestCaseSource(nameof(Cases))]
-            public static void Run(string f, double expected)
-                => f.Eq(expected);
+            public static void Run(string f, double expected, double tolerance)
+                => f.Eq(expected, tolerance);
 
             private static IEnumerable<TestCaseData> Cases()
             {
@@ -270,6 +270,8 @@ namespace foriver4725.FormulaCalculator.Tests
                 // --- large
                 yield return Result("9999*9999*9999", 9999.0 * 9999.0 * 9999.0, "Result_Large_Positive");
                 yield return Result("(-9999)*9999*9999", -9999.0 * 9999.0 * 9999.0, "Result_Large_NegativeByParen");
+                yield return ExactResult("10^400", double.PositiveInfinity, "Result_Pow_OverflowToInfinity");
+                yield return ExactResult("1/(10^400)", 0.0, "Result_Div_ByInfinity");
 
                 // --- deep parentheses
                 yield return Result("((((((((((1+2))))))))))", 3.0, "Result_DeepParen_Short");
@@ -305,6 +307,7 @@ namespace foriver4725.FormulaCalculator.Tests
                 yield return Result("2^3", 8.0, "Result_Pow_NonZeroBase_PosIntegerExp");
                 yield return Result("52.3^(-78)", Math.Pow(52.3, -78.0), "Result_Pow_PositiveDecimalBase_NegIntegerExp");
                 yield return Result("(-81)^0", 1.0, "Result_Pow_NegativeBase_ZeroExp");
+                yield return ExactResult("2^0.0000000000001", 1.0, "Result_Pow_ExponentRoundsToZero");
                 yield return Result("(-2.3)^(-942)", Math.Pow(-2.3, -942.0), "Result_Pow_NegativeDecimalBase_NegIntegerExp");
 
                 // --- pow rule: non-zero base with real exponent requires positive base
@@ -339,6 +342,13 @@ namespace foriver4725.FormulaCalculator.Tests
                 yield return Result("(1+5)%(1+2)", 0.0, "Result_Mod_BothExpr_ExactDivision");
                 yield return Result("5%2.0", 1.0, "Result_Mod_RightDecimalTextButInteger");
                 yield return Result("5.0%2", 1.0, "Result_Mod_LeftDecimalTextButInteger");
+
+                // --- mod - use the rounded integers for the remainder
+                yield return ExactResult("(0.3/0.1)%3", 0.0, "Result_Mod_RoundDividendUp");
+                yield return ExactResult("3%((0.1+0.2)*10)", 0.0, "Result_Mod_RoundDivisorDown");
+                yield return ExactResult("3.0000000000001%3", 0.0, "Result_Mod_RoundDividendDown");
+                yield return ExactResult("5.0000000000001%2", 1.0, "Result_Mod_RoundedDividend_NonzeroRemainder");
+                yield return ExactResult("5%2.0000000000001", 1.0, "Result_Mod_RoundedDivisor_NonzeroRemainder");
             }
         }
 
@@ -378,6 +388,15 @@ namespace foriver4725.FormulaCalculator.Tests
                 yield return RuntimeNaN("(-0.3)^71.2", "RuntimeNaN_Pow_NegativeDecimalBase_PosRealExp");
                 yield return RuntimeNaN("(-27.431)^(-931.4)", "RuntimeNaN_Pow_NegativeDecimalBase_NegRealExp");
 
+                // --- pow - preserve NaN from earlier operations
+                yield return RuntimeNaN("0^(10^400-10^400)", "RuntimeNaN_Pow_ZeroBase_NaNExponent");
+                yield return RuntimeNaN("1^(10^400-10^400)", "RuntimeNaN_Pow_OneBase_NaNExponent");
+                yield return RuntimeNaN("(10^400-10^400)^0", "RuntimeNaN_Pow_NaNBase_ZeroExponent");
+                yield return RuntimeNaN("1^(0*10^400)", "RuntimeNaN_Pow_ZeroTimesInfinity");
+                yield return RuntimeNaN("1^(0*10^400+1)", "RuntimeNaN_Pow_ZeroTimesInfinityBeforeAdd");
+                yield return RuntimeNaN("1^(10^400/10^400)", "RuntimeNaN_Pow_InfinityOverInfinity");
+                yield return RuntimeNaN("1^(10^400+(-1)*10^400)", "RuntimeNaN_Pow_OppositeInfinities");
+
                 // --- mod - operands should be positive integer values
                 yield return RuntimeNaN("0%2", "RuntimeNaN_Mod_LeftZero");
                 yield return RuntimeNaN("5%0", "RuntimeNaN_Mod_RightZero");
@@ -391,62 +410,10 @@ namespace foriver4725.FormulaCalculator.Tests
                 yield return RuntimeNaN("5%(3/2)", "RuntimeNaN_Mod_RightFraction");
                 yield return RuntimeNaN("5.5%2", "RuntimeNaN_Mod_LeftDecimalFraction");
                 yield return RuntimeNaN("5%2.5", "RuntimeNaN_Mod_RightDecimalFraction");
-            }
-        }
-
-        [Category("NumericRegression")]
-        public static class Calculate_NumericRegressionCases
-        {
-            [TestCase("(0.3/0.1)%3", 0.0)]
-            [TestCase("3%((0.1+0.2)*10)", 0.0)]
-            [TestCase("3.0000000000001%3", 0.0)]
-            [TestCase("5.0000000000001%2", 1.0)]
-            [TestCase("5%2.0000000000001", 1.0)]
-            public static void Remainder_UsesRoundedOperands(string formula, double expected)
-                => AssertExact(formula, expected);
-
-            [TestCase("0.0000000000001%2")]
-            [TestCase("1%0.0000000000001")]
-            [TestCase("5.00000000001%2")]
-            [TestCase("5%2.00000000001")]
-            public static void Remainder_RejectsRoundedZeroAndNonIntegers(string formula)
-                => formula.Eq(double.NaN);
-
-            [Test]
-            public static void Power_PreservesIntegerTolerance()
-                => AssertExact("2^0.0000000000001", 1.0);
-
-            [TestCase("0^(10^400-10^400)")]
-            [TestCase("1^(10^400-10^400)")]
-            [TestCase("(10^400-10^400)^0")]
-            [TestCase("1^(0*10^400)")]
-            [TestCase("1^(0*10^400+1)")]
-            [TestCase("1^(10^400/10^400)")]
-            [TestCase("1^(10^400+(-1)*10^400)")]
-            public static void Power_CannotMaskIntermediateNaN(string formula)
-                => formula.Eq(double.NaN);
-
-            [TestCase("10^400", double.PositiveInfinity)]
-            [TestCase("1/(10^400)", 0.0)]
-            public static void Infinity_RemainsAllowed(string formula, double expected)
-                => AssertExact(formula, expected);
-
-            [Test]
-            public static void Buffers_CanBeReusedAfterIntermediateNaN()
-            {
-                var values = new double[32];
-                var operators = new char[32];
-                Assert.That("0^(10^400-10^400)".AsSpan().Calculate(values, operators), Is.NaN);
-                Assert.That("(0.3/0.1)%3".AsSpan().Calculate(values, operators), Is.Zero);
-            }
-
-            // Even a tiny nonzero remainder must fail the regression test.
-            private static void AssertExact(string formula, double expected)
-            {
-                formula.V();
-                Assert.That(formula.AsSpan().Calculate(), Is.EqualTo(expected));
-                Assert.That(formula.AsSpan().Calculate(
-                    new double[formula.Length], new char[formula.Length]), Is.EqualTo(expected));
+                yield return RuntimeNaN("0.0000000000001%2", "RuntimeNaN_Mod_LeftRoundsToZero");
+                yield return RuntimeNaN("1%0.0000000000001", "RuntimeNaN_Mod_RightRoundsToZero");
+                yield return RuntimeNaN("5.00000000001%2", "RuntimeNaN_Mod_LeftOutsideIntegerTolerance");
+                yield return RuntimeNaN("5%2.00000000001", "RuntimeNaN_Mod_RightOutsideIntegerTolerance");
             }
         }
 
@@ -501,6 +468,15 @@ namespace foriver4725.FormulaCalculator.Tests
                 Assert.That("(1+2)*3".AsSpan().Calculate(values, operators), Is.EqualTo(9.0));
                 Assert.That("4".AsSpan().Calculate(values, operators), Is.EqualTo(4.0));
             }
+
+            [Test]
+            public static void Buffers_CanBeReusedAfterIntermediateNaN()
+            {
+                var values = new double[32];
+                var operators = new char[32];
+                Assert.That("0^(10^400-10^400)".AsSpan().Calculate(values, operators), Is.NaN);
+                Assert.That("(0.3/0.1)%3".AsSpan().Calculate(values, operators), Is.Zero);
+            }
         }
 
         // =========================================================
@@ -515,7 +491,7 @@ namespace foriver4725.FormulaCalculator.Tests
             => Assert.That(formula.AsSpan().IsValidFormula(), Is.False, $"Should be INVALID: {formula}");
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        private static void Eq(this string formula, double expected)
+        private static void Eq(this string formula, double expected, double tolerance = 0.0)
         {
             Assert.That(
                 formula.AsSpan().IsValidFormula(),
@@ -523,13 +499,13 @@ namespace foriver4725.FormulaCalculator.Tests
                 $"Calculate test formula must be valid syntax: {formula}"
             );
 
-            AssertResult(formula.AsSpan().Calculate(), expected, $"Default overload: {formula}");
+            AssertResult(formula.AsSpan().Calculate(), expected, tolerance, $"Default overload: {formula}");
             AssertResult(formula.AsSpan().Calculate(
-                new double[formula.Length], new char[formula.Length]), expected,
+                new double[formula.Length], new char[formula.Length]), expected, tolerance,
                 $"Caller-provided buffers overload: {formula}");
         }
 
-        private static void AssertResult(double actual, double expected, string context)
+        private static void AssertResult(double actual, double expected, double tolerance, string context)
         {
             if (double.IsNaN(expected))
             {
@@ -537,7 +513,7 @@ namespace foriver4725.FormulaCalculator.Tests
                 return;
             }
 
-            Assert.That(actual, Is.EqualTo(expected).Within(1.0e-8), context);
+            Assert.That(actual, Is.EqualTo(expected).Within(tolerance), context);
         }
 
         private static TestCaseData Valid(string f, string name)
@@ -547,7 +523,10 @@ namespace foriver4725.FormulaCalculator.Tests
             => new TestCaseData(f).SetName(name);
 
         private static TestCaseData Result(string f, double expected, string name)
-            => new TestCaseData(f, expected).SetName(name);
+            => new TestCaseData(f, expected, 1.0e-8).SetName(name);
+
+        private static TestCaseData ExactResult(string f, double expected, string name)
+            => new TestCaseData(f, expected, 0.0).SetName(name);
 
         private static TestCaseData RuntimeNaN(string f, string name)
             => new TestCaseData(f).SetName(name);
