@@ -42,8 +42,11 @@ namespace foriver4725.FormulaCalculator
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        internal static bool IsInteger(double x)
-            => Math.Abs(x - Math.Round(x)) < 1.0e-12;
+        internal static bool TryRoundInteger(double x, out double rounded)
+        {
+            rounded = Math.Round(x);
+            return Math.Abs(x - rounded) < 1.0e-12;
+        }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static unsafe char PeekNextNonSpaceOrZero(char* p, int len, int start)

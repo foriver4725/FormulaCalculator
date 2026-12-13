@@ -213,14 +213,13 @@ namespace foriver4725.FormulaCalculator
             }
             else if (op == '%')
             {
-                // '%' is restricted to positive integer-valued operands.
-                if (a <= 0.0 || b <= 0.0)
+                // Use the same integers for the positivity check and the remainder.
+                if (!Helpers.TryRoundInteger(a, out double left) ||
+                    !Helpers.TryRoundInteger(b, out double right) ||
+                    left <= 0.0 || right <= 0.0)
                     return false;
 
-                if (!Helpers.IsInteger(a) || !Helpers.IsInteger(b))
-                    return false;
-
-                result = a % b;
+                result = left % right;
             }
             else if (op == '^')
             {
@@ -232,10 +231,8 @@ namespace foriver4725.FormulaCalculator
 
                     result = 0.0;
                 }
-                else if (Helpers.IsInteger(b))
+                else if (Helpers.TryRoundInteger(b, out double rounded))
                 {
-                    double rounded = Math.Round(b);
-
                     // Use fast integer exponentiation only inside Int32 range.
                     // Otherwise, fall back to Math.Pow and allow Infinity.
                     if (rounded > int.MinValue && rounded <= int.MaxValue)
@@ -269,15 +266,15 @@ namespace foriver4725.FormulaCalculator
 
                     result = Math.Pow(a, b);
                 }
-
-                // Infinity is allowed by design; NaN is not.
-                if (double.IsNaN(result))
-                    return false;
             }
             else
             {
                 return false;
             }
+
+            // Stop before a later operator can mask NaN. Infinity is allowed.
+            if (double.IsNaN(result))
+                return false;
 
             values[vTop - 2] = result;
             vTop--;

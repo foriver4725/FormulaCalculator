@@ -394,6 +394,62 @@ namespace foriver4725.FormulaCalculator.Tests
             }
         }
 
+        [Category("NumericRegression")]
+        public static class Calculate_NumericRegressionCases
+        {
+            [TestCase("(0.3/0.1)%3", 0.0)]
+            [TestCase("3%((0.1+0.2)*10)", 0.0)]
+            [TestCase("3.0000000000001%3", 0.0)]
+            [TestCase("5.0000000000001%2", 1.0)]
+            [TestCase("5%2.0000000000001", 1.0)]
+            public static void Remainder_UsesRoundedOperands(string formula, double expected)
+                => AssertExact(formula, expected);
+
+            [TestCase("0.0000000000001%2")]
+            [TestCase("1%0.0000000000001")]
+            [TestCase("5.00000000001%2")]
+            [TestCase("5%2.00000000001")]
+            public static void Remainder_RejectsRoundedZeroAndNonIntegers(string formula)
+                => formula.Eq(double.NaN);
+
+            [Test]
+            public static void Power_PreservesIntegerTolerance()
+                => AssertExact("2^0.0000000000001", 1.0);
+
+            [TestCase("0^(10^400-10^400)")]
+            [TestCase("1^(10^400-10^400)")]
+            [TestCase("(10^400-10^400)^0")]
+            [TestCase("1^(0*10^400)")]
+            [TestCase("1^(0*10^400+1)")]
+            [TestCase("1^(10^400/10^400)")]
+            [TestCase("1^(10^400+(-1)*10^400)")]
+            public static void Power_CannotMaskIntermediateNaN(string formula)
+                => formula.Eq(double.NaN);
+
+            [TestCase("10^400", double.PositiveInfinity)]
+            [TestCase("1/(10^400)", 0.0)]
+            public static void Infinity_RemainsAllowed(string formula, double expected)
+                => AssertExact(formula, expected);
+
+            [Test]
+            public static void Buffers_CanBeReusedAfterIntermediateNaN()
+            {
+                var values = new double[32];
+                var operators = new char[32];
+                Assert.That("0^(10^400-10^400)".AsSpan().Calculate(values, operators), Is.NaN);
+                Assert.That("(0.3/0.1)%3".AsSpan().Calculate(values, operators), Is.Zero);
+            }
+
+            // Even a tiny nonzero remainder must fail the regression test.
+            private static void AssertExact(string formula, double expected)
+            {
+                formula.V();
+                Assert.That(formula.AsSpan().Calculate(), Is.EqualTo(expected));
+                Assert.That(formula.AsSpan().Calculate(
+                    new double[formula.Length], new char[formula.Length]), Is.EqualTo(expected));
+            }
+        }
+
         public static class Calculate_BufferCases
         {
             [TestCase(2, 3)]
