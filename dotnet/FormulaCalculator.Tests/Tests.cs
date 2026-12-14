@@ -310,6 +310,18 @@ namespace foriver4725.FormulaCalculator.Tests
                 yield return ExactResult("2^0.0000000000001", 1.0, "Result_Pow_ExponentRoundsToZero");
                 yield return Result("(-2.3)^(-942)", Math.Pow(-2.3, -942.0), "Result_Pow_NegativeDecimalBase_NegIntegerExp");
 
+                // --- pow - negative integer exponents
+                yield return ExactResult("(-2)^(-1)", -0.5, "Result_Pow_NegativeReciprocal");
+                yield return ExactResult("(-2)^(-4)", 0.0625, "Result_Pow_NegativeBase_NegativeEvenExp");
+                yield return ExactResult("2^(-1024)", 5.562684646268003e-309, "Result_Pow_Subnormal");
+                yield return ExactResult("2^(-1024)*2^1023", 0.5, "Result_Pow_SubnormalScaled");
+                yield return ExactResult("(-2)^(-1025)*2^1023", -0.25, "Result_Pow_NegativeBase_SubnormalScaled");
+                yield return ExactResult("2^(-1074)", double.Epsilon, "Result_Pow_SmallestSubnormal");
+                yield return ExactResult("2^(-1075)", 0.0, "Result_Pow_UnderflowToZero");
+                yield return ExactResult("0.5^(-1075)", double.PositiveInfinity, "Result_Pow_NegativeExp_Overflow");
+                yield return ExactResult("(-0.5)^(-1075)", double.NegativeInfinity, "Result_Pow_NegativeExp_NegativeOverflow");
+                yield return ExactResult("(-1)^(-2147483648)", 1.0, "Result_Pow_IntMinValueExp");
+
                 // --- pow rule: non-zero base with real exponent requires positive base
                 yield return Result("0.1^2.3", Math.Pow(0.1, 2.3), "Result_Pow_PositiveSmallBase_PosRealExp");
                 yield return Result("3.45^(-12.34)", Math.Pow(3.45, -12.34), "Result_Pow_PositiveDecimalBase_NegRealExp");

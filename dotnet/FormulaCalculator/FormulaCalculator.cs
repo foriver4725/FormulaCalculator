@@ -241,12 +241,11 @@ namespace foriver4725.FormulaCalculator
 
                         if (e < 0)
                         {
+                            // Divide by each factor separately to preserve subnormal results.
                             int posE = -e;
-                            double p = PowInt(a, posE);
-                            if (p == 0.0)
-                                return false;
-
-                            result = 1.0 / p;
+                            double half = PowInt(a, posE >> 1);
+                            double other = (posE & 1) == 0 ? half : half * a;
+                            result = (1.0 / half) / other;
                         }
                         else
                         {
