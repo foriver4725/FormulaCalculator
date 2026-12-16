@@ -2,7 +2,7 @@
 <html lang='en'>
 <head>
 <meta charset='utf-8' />
-<title>foriver4725.FormulaCalculator.Benchmarks.LibraryComparison.Benchmarks-20261004-001432</title>
+<title>foriver4725.FormulaCalculator.Benchmarks.LibraryComparison.Benchmarks-20261217-004451</title>
 
 <style type="text/css">
 	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
@@ -13,7 +13,7 @@
 </head>
 <body>
 <pre><code>
-BenchmarkDotNet v0.15.8, macOS 27.0.1 (26A434) [Darwin 27.0.0]
+BenchmarkDotNet v0.15.8, macOS 27.2.1 (26B131) [Darwin 27.2.0]
 Apple M3, 1 CPU, 8 logical and 8 physical cores
 .NET SDK 10.0.102
   [Host]     : .NET 8.0.10 (8.0.10, 8.0.1024.46610), Arm64 RyuJIT armv8.0-a
@@ -24,69 +24,69 @@ Apple M3, 1 CPU, 8 logical and 8 physical cores
 <table>
 <thead><tr><th>Method               </th><th>Input</th><th>Case</th><th>Char Count</th><th>Mean  </th><th>Error</th><th>StdDev</th><th>Gen0</th><th>Gen1</th><th>Allocated</th>
 </tr>
-</thead><tbody><tr><td>Calculate_FormulaCalculator</td><td>Len08_A</td><td>Len08_A</td><td>8</td><td>14.21 ns</td><td>0.294 ns</td><td>0.260 ns</td><td>-</td><td>-</td><td>-</td>
-</tr><tr><td>Calculate_FormulaCalculator</td><td>Len08_B</td><td>Len08_B</td><td>9</td><td>14.27 ns</td><td>0.072 ns</td><td>0.067 ns</td><td>-</td><td>-</td><td>-</td>
-</tr><tr><td>Calculate_FormulaCalculator</td><td>Len08_C</td><td>Len08_C</td><td>9</td><td>14.29 ns</td><td>0.310 ns</td><td>0.319 ns</td><td>-</td><td>-</td><td>-</td>
-</tr><tr><td>Calculate_FormulaCalculator</td><td>Len16_A</td><td>Len16_A</td><td>16</td><td>29.21 ns</td><td>0.480 ns</td><td>0.449 ns</td><td>-</td><td>-</td><td>-</td>
-</tr><tr><td>Calculate_FormulaCalculator</td><td>Len16_B</td><td>Len16_B</td><td>16</td><td>28.18 ns</td><td>0.302 ns</td><td>0.268 ns</td><td>-</td><td>-</td><td>-</td>
-</tr><tr><td>Calculate_FormulaCalculator</td><td>Len16_C</td><td>Len16_C</td><td>17</td><td>25.65 ns</td><td>0.506 ns</td><td>0.497 ns</td><td>-</td><td>-</td><td>-</td>
-</tr><tr><td>Calculate_FormulaCalculator</td><td>Len64_A</td><td>Len64_A</td><td>64</td><td>159.21 ns</td><td>3.113 ns</td><td>3.937 ns</td><td>-</td><td>-</td><td>-</td>
-</tr><tr><td>Calculate_FormulaCalculator</td><td>Len64_B</td><td>Len64_B</td><td>65</td><td>125.71 ns</td><td>1.785 ns</td><td>1.582 ns</td><td>-</td><td>-</td><td>-</td>
-</tr><tr><td>Calculate_FormulaCalculator</td><td>Len64_C</td><td>Len64_C</td><td>67</td><td>141.49 ns</td><td>2.693 ns</td><td>2.645 ns</td><td>-</td><td>-</td><td>-</td>
-</tr><tr><td>Calculate_ClosedXml</td><td>Len08_A</td><td>Len08_A</td><td>8</td><td>840.02 ns</td><td>10.464 ns</td><td>9.788 ns</td><td>0.2050</td><td>-</td><td>1720 B</td>
-</tr><tr><td>Calculate_ClosedXml</td><td>Len08_B</td><td>Len08_B</td><td>9</td><td>876.03 ns</td><td>12.693 ns</td><td>11.873 ns</td><td>0.2041</td><td>-</td><td>1720 B</td>
-</tr><tr><td>Calculate_ClosedXml</td><td>Len08_C</td><td>Len08_C</td><td>9</td><td>853.12 ns</td><td>16.397 ns</td><td>13.693 ns</td><td>0.2050</td><td>-</td><td>1720 B</td>
-</tr><tr><td>Calculate_ClosedXml</td><td>Len16_A</td><td>Len16_A</td><td>16</td><td>1,114.07 ns</td><td>5.264 ns</td><td>4.924 ns</td><td>0.2403</td><td>-</td><td>2016 B</td>
-</tr><tr><td>Calculate_ClosedXml</td><td>Len16_B</td><td>Len16_B</td><td>16</td><td>1,119.17 ns</td><td>3.837 ns</td><td>3.589 ns</td><td>0.2403</td><td>0.0019</td><td>2016 B</td>
-</tr><tr><td>Calculate_ClosedXml</td><td>Len16_C</td><td>Len16_C</td><td>17</td><td>1,124.61 ns</td><td>6.029 ns</td><td>5.345 ns</td><td>0.2403</td><td>-</td><td>2016 B</td>
-</tr><tr><td>Calculate_ClosedXml</td><td>Len64_A</td><td>Len64_A</td><td>64</td><td>3,885.53 ns</td><td>6.675 ns</td><td>5.917 ns</td><td>0.5112</td><td>-</td><td>4336 B</td>
-</tr><tr><td>Calculate_ClosedXml</td><td>Len64_B</td><td>Len64_B</td><td>65</td><td>3,514.76 ns</td><td>22.778 ns</td><td>21.306 ns</td><td>0.4883</td><td>-</td><td>4096 B</td>
-</tr><tr><td>Calculate_ClosedXml</td><td>Len64_C</td><td>Len64_C</td><td>67</td><td>3,721.01 ns</td><td>14.763 ns</td><td>13.087 ns</td><td>0.4959</td><td>-</td><td>4176 B</td>
-</tr><tr><td>Calculate_DataTable</td><td>Len08_A</td><td>Len08_A</td><td>8</td><td>390.18 ns</td><td>4.570 ns</td><td>4.275 ns</td><td>0.3133</td><td>0.0005</td><td>2624 B</td>
-</tr><tr><td>Calculate_DataTable</td><td>Len08_B</td><td>Len08_B</td><td>9</td><td>419.08 ns</td><td>4.351 ns</td><td>3.857 ns</td><td>0.3152</td><td>0.0005</td><td>2640 B</td>
-</tr><tr><td>Calculate_DataTable</td><td>Len08_C</td><td>Len08_C</td><td>9</td><td>396.95 ns</td><td>6.490 ns</td><td>6.071 ns</td><td>0.3152</td><td>0.0005</td><td>2640 B</td>
-</tr><tr><td>Calculate_DataTable</td><td>Len16_A</td><td>Len16_A</td><td>16</td><td>577.48 ns</td><td>4.733 ns</td><td>4.427 ns</td><td>0.3548</td><td>-</td><td>2992 B</td>
-</tr><tr><td>Calculate_DataTable</td><td>Len16_B</td><td>Len16_B</td><td>16</td><td>606.75 ns</td><td>3.901 ns</td><td>3.649 ns</td><td>0.3586</td><td>-</td><td>3000 B</td>
-</tr><tr><td>Calculate_DataTable</td><td>Len16_C</td><td>Len16_C</td><td>17</td><td>642.07 ns</td><td>3.529 ns</td><td>3.301 ns</td><td>0.3586</td><td>-</td><td>3016 B</td>
-</tr><tr><td>Calculate_DataTable</td><td>Len64_A</td><td>Len64_A</td><td>64</td><td>2,444.56 ns</td><td>14.479 ns</td><td>13.544 ns</td><td>0.8011</td><td>0.0038</td><td>6704 B</td>
-</tr><tr><td>Calculate_DataTable</td><td>Len64_B</td><td>Len64_B</td><td>65</td><td>2,304.38 ns</td><td>18.936 ns</td><td>17.713 ns</td><td>0.7324</td><td>-</td><td>6152 B</td>
-</tr><tr><td>Calculate_DataTable</td><td>Len64_C</td><td>Len64_C</td><td>67</td><td>2,394.17 ns</td><td>13.074 ns</td><td>12.229 ns</td><td>0.7477</td><td>-</td><td>6344 B</td>
-</tr><tr><td>Calculate_IronPython</td><td>Len08_A</td><td>Len08_A</td><td>8</td><td>10,419.76 ns</td><td>179.299 ns</td><td>167.716 ns</td><td>5.0964</td><td>0.4578</td><td>42683 B</td>
-</tr><tr><td>Calculate_IronPython</td><td>Len08_B</td><td>Len08_B</td><td>9</td><td>10,165.54 ns</td><td>117.421 ns</td><td>104.090 ns</td><td>5.1117</td><td>0.3815</td><td>42836 B</td>
-</tr><tr><td>Calculate_IronPython</td><td>Len08_C</td><td>Len08_C</td><td>9</td><td>10,040.54 ns</td><td>90.909 ns</td><td>80.588 ns</td><td>5.1117</td><td>0.3967</td><td>42828 B</td>
-</tr><tr><td>Calculate_IronPython</td><td>Len16_A</td><td>Len16_A</td><td>16</td><td>10,629.35 ns</td><td>69.152 ns</td><td>61.301 ns</td><td>5.1270</td><td>0.3662</td><td>43108 B</td>
-</tr><tr><td>Calculate_IronPython</td><td>Len16_B</td><td>Len16_B</td><td>16</td><td>10,064.47 ns</td><td>107.696 ns</td><td>100.739 ns</td><td>5.0049</td><td>0.4272</td><td>42044 B</td>
-</tr><tr><td>Calculate_IronPython</td><td>Len16_C</td><td>Len16_C</td><td>17</td><td>10,549.71 ns</td><td>84.904 ns</td><td>79.420 ns</td><td>5.1727</td><td>0.3815</td><td>43284 B</td>
-</tr><tr><td>Calculate_IronPython</td><td>Len64_A</td><td>Len64_A</td><td>64</td><td>18,736.42 ns</td><td>125.046 ns</td><td>110.850 ns</td><td>6.8359</td><td>0.4883</td><td>57486 B</td>
-</tr><tr><td>Calculate_IronPython</td><td>Len64_B</td><td>Len64_B</td><td>65</td><td>17,140.62 ns</td><td>130.215 ns</td><td>101.663 ns</td><td>6.4697</td><td>0.4883</td><td>54845 B</td>
-</tr><tr><td>Calculate_IronPython</td><td>Len64_C</td><td>Len64_C</td><td>67</td><td>17,525.94 ns</td><td>106.950 ns</td><td>100.041 ns</td><td>6.5918</td><td>0.4883</td><td>55197 B</td>
-</tr><tr><td>Calculate_NCalc</td><td>Len08_A</td><td>Len08_A</td><td>8</td><td>201.49 ns</td><td>2.103 ns</td><td>1.967 ns</td><td>0.1223</td><td>-</td><td>1024 B</td>
-</tr><tr><td>Calculate_NCalc</td><td>Len08_B</td><td>Len08_B</td><td>9</td><td>190.76 ns</td><td>0.801 ns</td><td>0.749 ns</td><td>0.1194</td><td>-</td><td>1000 B</td>
-</tr><tr><td>Calculate_NCalc</td><td>Len08_C</td><td>Len08_C</td><td>9</td><td>189.57 ns</td><td>0.825 ns</td><td>0.731 ns</td><td>0.1194</td><td>-</td><td>1000 B</td>
-</tr><tr><td>Calculate_NCalc</td><td>Len16_A</td><td>Len16_A</td><td>16</td><td>270.29 ns</td><td>1.379 ns</td><td>1.290 ns</td><td>0.1545</td><td>-</td><td>1296 B</td>
-</tr><tr><td>Calculate_NCalc</td><td>Len16_B</td><td>Len16_B</td><td>16</td><td>260.37 ns</td><td>1.138 ns</td><td>1.065 ns</td><td>0.1516</td><td>-</td><td>1272 B</td>
-</tr><tr><td>Calculate_NCalc</td><td>Len16_C</td><td>Len16_C</td><td>17</td><td>245.89 ns</td><td>0.841 ns</td><td>0.746 ns</td><td>0.1488</td><td>-</td><td>1248 B</td>
-</tr><tr><td>Calculate_NCalc</td><td>Len64_A</td><td>Len64_A</td><td>64</td><td>1,286.80 ns</td><td>4.075 ns</td><td>3.612 ns</td><td>0.6371</td><td>0.0019</td><td>5344 B</td>
-</tr><tr><td>Calculate_NCalc</td><td>Len64_B</td><td>Len64_B</td><td>65</td><td>1,137.75 ns</td><td>1.263 ns</td><td>1.120 ns</td><td>0.5226</td><td>0.0019</td><td>4384 B</td>
-</tr><tr><td>Calculate_NCalc</td><td>Len64_C</td><td>Len64_C</td><td>67</td><td>1,095.91 ns</td><td>1.877 ns</td><td>1.756 ns</td><td>0.5589</td><td>0.0019</td><td>4680 B</td>
-</tr><tr><td>Calculate_xFunc</td><td>Len08_A</td><td>Len08_A</td><td>8</td><td>341.39 ns</td><td>1.310 ns</td><td>1.226 ns</td><td>0.0420</td><td>-</td><td>352 B</td>
-</tr><tr><td>Calculate_xFunc</td><td>Len08_B</td><td>Len08_B</td><td>9</td><td>341.81 ns</td><td>1.557 ns</td><td>1.456 ns</td><td>0.0420</td><td>-</td><td>352 B</td>
-</tr><tr><td>Calculate_xFunc</td><td>Len08_C</td><td>Len08_C</td><td>9</td><td>342.83 ns</td><td>0.801 ns</td><td>0.710 ns</td><td>0.0420</td><td>-</td><td>352 B</td>
-</tr><tr><td>Calculate_xFunc</td><td>Len16_A</td><td>Len16_A</td><td>16</td><td>568.09 ns</td><td>2.037 ns</td><td>1.805 ns</td><td>0.0572</td><td>-</td><td>480 B</td>
-</tr><tr><td>Calculate_xFunc</td><td>Len16_B</td><td>Len16_B</td><td>16</td><td>575.56 ns</td><td>3.808 ns</td><td>3.375 ns</td><td>0.0572</td><td>-</td><td>480 B</td>
-</tr><tr><td>Calculate_xFunc</td><td>Len16_C</td><td>Len16_C</td><td>17</td><td>558.64 ns</td><td>1.087 ns</td><td>0.908 ns</td><td>0.0572</td><td>-</td><td>480 B</td>
-</tr><tr><td>Calculate_xFunc</td><td>Len64_A</td><td>Len64_A</td><td>64</td><td>2,932.22 ns</td><td>6.443 ns</td><td>6.027 ns</td><td>0.2708</td><td>-</td><td>2272 B</td>
-</tr><tr><td>Calculate_xFunc</td><td>Len64_B</td><td>Len64_B</td><td>65</td><td>2,509.77 ns</td><td>5.845 ns</td><td>4.881 ns</td><td>0.2251</td><td>-</td><td>1888 B</td>
-</tr><tr><td>Calculate_xFunc</td><td>Len64_C</td><td>Len64_C</td><td>67</td><td>2,653.66 ns</td><td>8.056 ns</td><td>7.535 ns</td><td>0.2403</td><td>-</td><td>2016 B</td>
-</tr><tr><td>Calculate_ExprTk</td><td>Len08_A</td><td>Len08_A</td><td>8</td><td>41,457.57 ns</td><td>584.448 ns</td><td>546.693 ns</td><td>-</td><td>-</td><td>-</td>
-</tr><tr><td>Calculate_ExprTk</td><td>Len08_B</td><td>Len08_B</td><td>9</td><td>42,847.31 ns</td><td>833.751 ns</td><td>779.891 ns</td><td>-</td><td>-</td><td>-</td>
-</tr><tr><td>Calculate_ExprTk</td><td>Len08_C</td><td>Len08_C</td><td>9</td><td>45,267.98 ns</td><td>191.078 ns</td><td>178.734 ns</td><td>-</td><td>-</td><td>-</td>
-</tr><tr><td>Calculate_ExprTk</td><td>Len16_A</td><td>Len16_A</td><td>16</td><td>42,323.03 ns</td><td>773.344 ns</td><td>723.386 ns</td><td>-</td><td>-</td><td>-</td>
-</tr><tr><td>Calculate_ExprTk</td><td>Len16_B</td><td>Len16_B</td><td>16</td><td>45,434.93 ns</td><td>274.418 ns</td><td>243.264 ns</td><td>-</td><td>-</td><td>-</td>
-</tr><tr><td>Calculate_ExprTk</td><td>Len16_C</td><td>Len16_C</td><td>17</td><td>49,734.07 ns</td><td>202.675 ns</td><td>179.666 ns</td><td>-</td><td>-</td><td>-</td>
-</tr><tr><td>Calculate_ExprTk</td><td>Len64_A</td><td>Len64_A</td><td>64</td><td>69,381.37 ns</td><td>478.763 ns</td><td>447.835 ns</td><td>-</td><td>-</td><td>-</td>
-</tr><tr><td>Calculate_ExprTk</td><td>Len64_B</td><td>Len64_B</td><td>65</td><td>64,574.17 ns</td><td>786.426 ns</td><td>656.701 ns</td><td>-</td><td>-</td><td>-</td>
-</tr><tr><td>Calculate_ExprTk</td><td>Len64_C</td><td>Len64_C</td><td>67</td><td>66,630.75 ns</td><td>823.367 ns</td><td>770.178 ns</td><td>-</td><td>-</td><td>-</td>
+</thead><tbody><tr><td>Calculate_FormulaCalculator</td><td>Len08_A</td><td>Len08_A</td><td>8</td><td>13.59 ns</td><td>0.029 ns</td><td>0.025 ns</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>Calculate_FormulaCalculator</td><td>Len08_B</td><td>Len08_B</td><td>9</td><td>14.44 ns</td><td>0.032 ns</td><td>0.029 ns</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>Calculate_FormulaCalculator</td><td>Len08_C</td><td>Len08_C</td><td>9</td><td>14.13 ns</td><td>0.004 ns</td><td>0.004 ns</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>Calculate_FormulaCalculator</td><td>Len16_A</td><td>Len16_A</td><td>16</td><td>27.38 ns</td><td>0.111 ns</td><td>0.093 ns</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>Calculate_FormulaCalculator</td><td>Len16_B</td><td>Len16_B</td><td>16</td><td>27.30 ns</td><td>0.487 ns</td><td>0.560 ns</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>Calculate_FormulaCalculator</td><td>Len16_C</td><td>Len16_C</td><td>17</td><td>24.22 ns</td><td>0.120 ns</td><td>0.112 ns</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>Calculate_FormulaCalculator</td><td>Len64_A</td><td>Len64_A</td><td>64</td><td>151.69 ns</td><td>2.277 ns</td><td>2.130 ns</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>Calculate_FormulaCalculator</td><td>Len64_B</td><td>Len64_B</td><td>65</td><td>124.38 ns</td><td>1.105 ns</td><td>0.980 ns</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>Calculate_FormulaCalculator</td><td>Len64_C</td><td>Len64_C</td><td>67</td><td>136.80 ns</td><td>1.291 ns</td><td>1.078 ns</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>Calculate_ClosedXml</td><td>Len08_A</td><td>Len08_A</td><td>8</td><td>826.67 ns</td><td>3.604 ns</td><td>3.372 ns</td><td>0.2050</td><td>0.0010</td><td>1720 B</td>
+</tr><tr><td>Calculate_ClosedXml</td><td>Len08_B</td><td>Len08_B</td><td>9</td><td>840.66 ns</td><td>4.533 ns</td><td>4.240 ns</td><td>0.2050</td><td>-</td><td>1720 B</td>
+</tr><tr><td>Calculate_ClosedXml</td><td>Len08_C</td><td>Len08_C</td><td>9</td><td>856.34 ns</td><td>6.427 ns</td><td>6.012 ns</td><td>0.2050</td><td>-</td><td>1720 B</td>
+</tr><tr><td>Calculate_ClosedXml</td><td>Len16_A</td><td>Len16_A</td><td>16</td><td>1,110.88 ns</td><td>6.327 ns</td><td>5.918 ns</td><td>0.2403</td><td>-</td><td>2016 B</td>
+</tr><tr><td>Calculate_ClosedXml</td><td>Len16_B</td><td>Len16_B</td><td>16</td><td>1,109.43 ns</td><td>4.859 ns</td><td>4.307 ns</td><td>0.2403</td><td>-</td><td>2016 B</td>
+</tr><tr><td>Calculate_ClosedXml</td><td>Len16_C</td><td>Len16_C</td><td>17</td><td>1,122.15 ns</td><td>4.942 ns</td><td>4.381 ns</td><td>0.2403</td><td>-</td><td>2016 B</td>
+</tr><tr><td>Calculate_ClosedXml</td><td>Len64_A</td><td>Len64_A</td><td>64</td><td>3,915.19 ns</td><td>17.746 ns</td><td>14.819 ns</td><td>0.5112</td><td>-</td><td>4336 B</td>
+</tr><tr><td>Calculate_ClosedXml</td><td>Len64_B</td><td>Len64_B</td><td>65</td><td>3,468.41 ns</td><td>11.385 ns</td><td>10.650 ns</td><td>0.4883</td><td>-</td><td>4096 B</td>
+</tr><tr><td>Calculate_ClosedXml</td><td>Len64_C</td><td>Len64_C</td><td>67</td><td>3,715.43 ns</td><td>24.687 ns</td><td>19.274 ns</td><td>0.4959</td><td>-</td><td>4176 B</td>
+</tr><tr><td>Calculate_DataTable</td><td>Len08_A</td><td>Len08_A</td><td>8</td><td>394.04 ns</td><td>5.929 ns</td><td>5.546 ns</td><td>0.3133</td><td>0.0005</td><td>2624 B</td>
+</tr><tr><td>Calculate_DataTable</td><td>Len08_B</td><td>Len08_B</td><td>9</td><td>411.53 ns</td><td>4.916 ns</td><td>4.598 ns</td><td>0.3152</td><td>0.0005</td><td>2640 B</td>
+</tr><tr><td>Calculate_DataTable</td><td>Len08_C</td><td>Len08_C</td><td>9</td><td>402.55 ns</td><td>5.081 ns</td><td>4.753 ns</td><td>0.3152</td><td>-</td><td>2640 B</td>
+</tr><tr><td>Calculate_DataTable</td><td>Len16_A</td><td>Len16_A</td><td>16</td><td>571.80 ns</td><td>4.841 ns</td><td>4.528 ns</td><td>0.3548</td><td>-</td><td>2992 B</td>
+</tr><tr><td>Calculate_DataTable</td><td>Len16_B</td><td>Len16_B</td><td>16</td><td>618.60 ns</td><td>4.627 ns</td><td>4.101 ns</td><td>0.3586</td><td>-</td><td>3000 B</td>
+</tr><tr><td>Calculate_DataTable</td><td>Len16_C</td><td>Len16_C</td><td>17</td><td>640.88 ns</td><td>4.720 ns</td><td>4.184 ns</td><td>0.3586</td><td>-</td><td>3016 B</td>
+</tr><tr><td>Calculate_DataTable</td><td>Len64_A</td><td>Len64_A</td><td>64</td><td>2,415.66 ns</td><td>9.052 ns</td><td>8.467 ns</td><td>0.8011</td><td>0.0038</td><td>6704 B</td>
+</tr><tr><td>Calculate_DataTable</td><td>Len64_B</td><td>Len64_B</td><td>65</td><td>2,335.24 ns</td><td>9.672 ns</td><td>9.047 ns</td><td>0.7324</td><td>-</td><td>6152 B</td>
+</tr><tr><td>Calculate_DataTable</td><td>Len64_C</td><td>Len64_C</td><td>67</td><td>2,355.85 ns</td><td>12.765 ns</td><td>11.941 ns</td><td>0.7553</td><td>0.0038</td><td>6344 B</td>
+</tr><tr><td>Calculate_IronPython</td><td>Len08_A</td><td>Len08_A</td><td>8</td><td>10,044.13 ns</td><td>92.625 ns</td><td>86.642 ns</td><td>5.0964</td><td>0.0153</td><td>42683 B</td>
+</tr><tr><td>Calculate_IronPython</td><td>Len08_B</td><td>Len08_B</td><td>9</td><td>10,050.95 ns</td><td>98.654 ns</td><td>87.454 ns</td><td>5.1117</td><td>0.3815</td><td>42836 B</td>
+</tr><tr><td>Calculate_IronPython</td><td>Len08_C</td><td>Len08_C</td><td>9</td><td>10,027.13 ns</td><td>78.041 ns</td><td>73.000 ns</td><td>5.1117</td><td>0.3967</td><td>42828 B</td>
+</tr><tr><td>Calculate_IronPython</td><td>Len16_A</td><td>Len16_A</td><td>16</td><td>10,604.32 ns</td><td>64.420 ns</td><td>60.259 ns</td><td>5.1270</td><td>0.3662</td><td>43108 B</td>
+</tr><tr><td>Calculate_IronPython</td><td>Len16_B</td><td>Len16_B</td><td>16</td><td>9,936.09 ns</td><td>84.497 ns</td><td>79.038 ns</td><td>5.0049</td><td>0.4272</td><td>42044 B</td>
+</tr><tr><td>Calculate_IronPython</td><td>Len16_C</td><td>Len16_C</td><td>17</td><td>10,543.45 ns</td><td>128.326 ns</td><td>120.037 ns</td><td>5.1270</td><td>0.3662</td><td>43284 B</td>
+</tr><tr><td>Calculate_IronPython</td><td>Len64_A</td><td>Len64_A</td><td>64</td><td>18,362.03 ns</td><td>187.671 ns</td><td>175.547 ns</td><td>6.8359</td><td>0.4883</td><td>57486 B</td>
+</tr><tr><td>Calculate_IronPython</td><td>Len64_B</td><td>Len64_B</td><td>65</td><td>16,826.55 ns</td><td>178.641 ns</td><td>158.361 ns</td><td>6.4697</td><td>0.4883</td><td>54845 B</td>
+</tr><tr><td>Calculate_IronPython</td><td>Len64_C</td><td>Len64_C</td><td>67</td><td>17,044.73 ns</td><td>187.408 ns</td><td>175.302 ns</td><td>6.5918</td><td>0.4883</td><td>55197 B</td>
+</tr><tr><td>Calculate_NCalc</td><td>Len08_A</td><td>Len08_A</td><td>8</td><td>200.22 ns</td><td>1.073 ns</td><td>1.004 ns</td><td>0.1223</td><td>0.0002</td><td>1024 B</td>
+</tr><tr><td>Calculate_NCalc</td><td>Len08_B</td><td>Len08_B</td><td>9</td><td>191.64 ns</td><td>1.015 ns</td><td>0.949 ns</td><td>0.1194</td><td>-</td><td>1000 B</td>
+</tr><tr><td>Calculate_NCalc</td><td>Len08_C</td><td>Len08_C</td><td>9</td><td>191.64 ns</td><td>0.979 ns</td><td>0.915 ns</td><td>0.1194</td><td>-</td><td>1000 B</td>
+</tr><tr><td>Calculate_NCalc</td><td>Len16_A</td><td>Len16_A</td><td>16</td><td>264.01 ns</td><td>0.652 ns</td><td>0.545 ns</td><td>0.1545</td><td>-</td><td>1296 B</td>
+</tr><tr><td>Calculate_NCalc</td><td>Len16_B</td><td>Len16_B</td><td>16</td><td>263.93 ns</td><td>1.211 ns</td><td>1.133 ns</td><td>0.1516</td><td>-</td><td>1272 B</td>
+</tr><tr><td>Calculate_NCalc</td><td>Len16_C</td><td>Len16_C</td><td>17</td><td>250.79 ns</td><td>1.373 ns</td><td>1.217 ns</td><td>0.1488</td><td>-</td><td>1248 B</td>
+</tr><tr><td>Calculate_NCalc</td><td>Len64_A</td><td>Len64_A</td><td>64</td><td>1,344.72 ns</td><td>4.088 ns</td><td>3.824 ns</td><td>0.6371</td><td>0.0019</td><td>5344 B</td>
+</tr><tr><td>Calculate_NCalc</td><td>Len64_B</td><td>Len64_B</td><td>65</td><td>1,046.57 ns</td><td>2.342 ns</td><td>2.076 ns</td><td>0.5226</td><td>0.0019</td><td>4384 B</td>
+</tr><tr><td>Calculate_NCalc</td><td>Len64_C</td><td>Len64_C</td><td>67</td><td>1,185.35 ns</td><td>2.157 ns</td><td>1.912 ns</td><td>0.5589</td><td>0.0019</td><td>4680 B</td>
+</tr><tr><td>Calculate_xFunc</td><td>Len08_A</td><td>Len08_A</td><td>8</td><td>339.94 ns</td><td>0.602 ns</td><td>0.534 ns</td><td>0.0420</td><td>-</td><td>352 B</td>
+</tr><tr><td>Calculate_xFunc</td><td>Len08_B</td><td>Len08_B</td><td>9</td><td>340.50 ns</td><td>0.505 ns</td><td>0.447 ns</td><td>0.0420</td><td>-</td><td>352 B</td>
+</tr><tr><td>Calculate_xFunc</td><td>Len08_C</td><td>Len08_C</td><td>9</td><td>340.92 ns</td><td>0.649 ns</td><td>0.607 ns</td><td>0.0420</td><td>-</td><td>352 B</td>
+</tr><tr><td>Calculate_xFunc</td><td>Len16_A</td><td>Len16_A</td><td>16</td><td>565.96 ns</td><td>2.062 ns</td><td>1.929 ns</td><td>0.0572</td><td>-</td><td>480 B</td>
+</tr><tr><td>Calculate_xFunc</td><td>Len16_B</td><td>Len16_B</td><td>16</td><td>565.26 ns</td><td>1.106 ns</td><td>1.034 ns</td><td>0.0572</td><td>-</td><td>480 B</td>
+</tr><tr><td>Calculate_xFunc</td><td>Len16_C</td><td>Len16_C</td><td>17</td><td>560.01 ns</td><td>1.003 ns</td><td>0.889 ns</td><td>0.0572</td><td>-</td><td>480 B</td>
+</tr><tr><td>Calculate_xFunc</td><td>Len64_A</td><td>Len64_A</td><td>64</td><td>2,962.74 ns</td><td>9.635 ns</td><td>9.012 ns</td><td>0.2708</td><td>-</td><td>2272 B</td>
+</tr><tr><td>Calculate_xFunc</td><td>Len64_B</td><td>Len64_B</td><td>65</td><td>2,528.88 ns</td><td>4.757 ns</td><td>4.449 ns</td><td>0.2251</td><td>0.0038</td><td>1888 B</td>
+</tr><tr><td>Calculate_xFunc</td><td>Len64_C</td><td>Len64_C</td><td>67</td><td>2,673.37 ns</td><td>29.144 ns</td><td>25.835 ns</td><td>0.2403</td><td>-</td><td>2016 B</td>
+</tr><tr><td>Calculate_ExprTk</td><td>Len08_A</td><td>Len08_A</td><td>8</td><td>30,043.81 ns</td><td>188.572 ns</td><td>157.466 ns</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>Calculate_ExprTk</td><td>Len08_B</td><td>Len08_B</td><td>9</td><td>30,101.91 ns</td><td>147.780 ns</td><td>131.003 ns</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>Calculate_ExprTk</td><td>Len08_C</td><td>Len08_C</td><td>9</td><td>30,060.54 ns</td><td>64.289 ns</td><td>60.136 ns</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>Calculate_ExprTk</td><td>Len16_A</td><td>Len16_A</td><td>16</td><td>31,032.79 ns</td><td>305.953 ns</td><td>271.219 ns</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>Calculate_ExprTk</td><td>Len16_B</td><td>Len16_B</td><td>16</td><td>31,077.05 ns</td><td>80.948 ns</td><td>75.719 ns</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>Calculate_ExprTk</td><td>Len16_C</td><td>Len16_C</td><td>17</td><td>30,968.06 ns</td><td>141.665 ns</td><td>132.513 ns</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>Calculate_ExprTk</td><td>Len64_A</td><td>Len64_A</td><td>64</td><td>41,191.32 ns</td><td>177.281 ns</td><td>165.828 ns</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>Calculate_ExprTk</td><td>Len64_B</td><td>Len64_B</td><td>65</td><td>39,315.49 ns</td><td>227.923 ns</td><td>213.199 ns</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>Calculate_ExprTk</td><td>Len64_C</td><td>Len64_C</td><td>67</td><td>41,497.64 ns</td><td>751.869 ns</td><td>1,054.015 ns</td><td>-</td><td>-</td><td>-</td>
 </tr></tbody></table>
 </body>
 </html>

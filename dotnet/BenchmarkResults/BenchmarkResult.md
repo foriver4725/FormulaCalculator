@@ -1,6 +1,6 @@
 ```
 
-BenchmarkDotNet v0.15.8, macOS 27.0.1 (26A434) [Darwin 27.0.0]
+BenchmarkDotNet v0.15.8, macOS 27.2.1 (26B131) [Darwin 27.2.0]
 Apple M3, 1 CPU, 8 logical and 8 physical cores
 .NET SDK 10.0.102
   [Host]     : .NET 8.0.10 (8.0.10, 8.0.1024.46610), Arm64 RyuJIT armv8.0-a
@@ -10,30 +10,30 @@ Apple M3, 1 CPU, 8 logical and 8 physical cores
 ```
 | Method                        | Input                | Case                 | Char Count | Mean       | Error     | StdDev    | Allocated |
 |------------------------------ |--------------------- |--------------------- |-----------:|-----------:|----------:|----------:|----------:|
-| Calculate                     | Len08_Mod_Pow        | Len08_Mod_Pow        |          7 |  25.671 ns | 0.3219 ns | 0.2853 ns |         - |
-| Calculate                     | Len08_Decimal_AddMul | Len08_Decimal_AddMul |          8 |  14.917 ns | 0.1458 ns | 0.1292 ns |         - |
-| Calculate                     | Len08_Whitespace     | Len08_Whitespace     |          8 |  16.053 ns | 0.0249 ns | 0.0221 ns |         - |
-| Calculate                     | Len16_Mod_Decimal    | Len16_Mod_Decimal    |         14 |  40.061 ns | 0.1629 ns | 0.1524 ns |         - |
-| Calculate                     | Len16_Pow_Decimal    | Len16_Pow_Decimal    |         15 |  31.930 ns | 0.3934 ns | 0.3285 ns |         - |
-| Calculate                     | Len16_Whitespace     | Len16_Whitespace     |         15 |  35.275 ns | 0.5241 ns | 0.4646 ns |         - |
-| Calculate                     | Len64_Mixed_02       | Len64_Mixed_02       |         57 | 164.178 ns | 3.2034 ns | 3.6890 ns |         - |
-| Calculate                     | Len64_Mixed_03       | Len64_Mixed_03       |         57 | 132.367 ns | 0.8327 ns | 0.7789 ns |         - |
-| Calculate                     | Len64_Mixed_01       | Len64_Mixed_01       |         64 | 181.325 ns | 3.5479 ns | 3.1451 ns |         - |
-| IsValidFormula                | Len08_Mod_Pow        | Len08_Mod_Pow        |          7 |  11.670 ns | 0.0525 ns | 0.0491 ns |         - |
-| IsValidFormula                | Len08_Decimal_AddMul | Len08_Decimal_AddMul |          8 |   7.214 ns | 0.0315 ns | 0.0263 ns |         - |
-| IsValidFormula                | Len08_Whitespace     | Len08_Whitespace     |          8 |   9.445 ns | 0.0956 ns | 0.0847 ns |         - |
-| IsValidFormula                | Len16_Mod_Decimal    | Len16_Mod_Decimal    |         14 |  20.376 ns | 0.3388 ns | 0.2829 ns |         - |
-| IsValidFormula                | Len16_Pow_Decimal    | Len16_Pow_Decimal    |         15 |  19.144 ns | 0.3879 ns | 0.3629 ns |         - |
-| IsValidFormula                | Len16_Whitespace     | Len16_Whitespace     |         15 |  20.390 ns | 0.3468 ns | 0.3074 ns |         - |
-| IsValidFormula                | Len64_Mixed_02       | Len64_Mixed_02       |         57 |  86.924 ns | 1.5002 ns | 2.2454 ns |         - |
-| IsValidFormula                | Len64_Mixed_03       | Len64_Mixed_03       |         57 |  81.124 ns | 0.7950 ns | 0.7047 ns |         - |
-| IsValidFormula                | Len64_Mixed_01       | Len64_Mixed_01       |         64 |  98.536 ns | 0.2344 ns | 0.1830 ns |         - |
-| Calculate_With_IsValidFormula | Len08_Mod_Pow        | Len08_Mod_Pow        |          7 |  38.090 ns | 0.2295 ns | 0.2034 ns |         - |
-| Calculate_With_IsValidFormula | Len08_Decimal_AddMul | Len08_Decimal_AddMul |          8 |  21.836 ns | 0.1106 ns | 0.0924 ns |         - |
-| Calculate_With_IsValidFormula | Len08_Whitespace     | Len08_Whitespace     |          8 |  26.082 ns | 0.4000 ns | 0.3546 ns |         - |
-| Calculate_With_IsValidFormula | Len16_Mod_Decimal    | Len16_Mod_Decimal    |         14 |  57.646 ns | 0.4676 ns | 0.4145 ns |         - |
-| Calculate_With_IsValidFormula | Len16_Pow_Decimal    | Len16_Pow_Decimal    |         15 |  52.581 ns | 1.0335 ns | 0.8630 ns |         - |
-| Calculate_With_IsValidFormula | Len16_Whitespace     | Len16_Whitespace     |         15 |  56.113 ns | 0.7693 ns | 0.6424 ns |         - |
-| Calculate_With_IsValidFormula | Len64_Mixed_02       | Len64_Mixed_02       |         57 | 247.505 ns | 3.4558 ns | 3.2325 ns |         - |
-| Calculate_With_IsValidFormula | Len64_Mixed_03       | Len64_Mixed_03       |         57 | 215.421 ns | 4.1510 ns | 5.0978 ns |         - |
-| Calculate_With_IsValidFormula | Len64_Mixed_01       | Len64_Mixed_01       |         64 | 288.428 ns | 5.7067 ns | 7.2172 ns |         - |
+| Calculate                     | Len08_Mod_Pow        | Len08_Mod_Pow        |          7 |  26.966 ns | 0.1286 ns | 0.1140 ns |         - |
+| Calculate                     | Len08_Decimal_AddMul | Len08_Decimal_AddMul |          8 |  13.963 ns | 0.0378 ns | 0.0335 ns |         - |
+| Calculate                     | Len08_Whitespace     | Len08_Whitespace     |          8 |  16.522 ns | 0.0306 ns | 0.0256 ns |         - |
+| Calculate                     | Len16_Mod_Decimal    | Len16_Mod_Decimal    |         14 |  37.782 ns | 0.2046 ns | 0.1913 ns |         - |
+| Calculate                     | Len16_Pow_Decimal    | Len16_Pow_Decimal    |         15 |  33.296 ns | 0.2388 ns | 0.1864 ns |         - |
+| Calculate                     | Len16_Whitespace     | Len16_Whitespace     |         15 |  33.918 ns | 0.1563 ns | 0.1386 ns |         - |
+| Calculate                     | Len64_Mixed_02       | Len64_Mixed_02       |         57 | 154.272 ns | 2.1433 ns | 2.0048 ns |         - |
+| Calculate                     | Len64_Mixed_03       | Len64_Mixed_03       |         57 | 130.354 ns | 2.4138 ns | 2.2578 ns |         - |
+| Calculate                     | Len64_Mixed_01       | Len64_Mixed_01       |         64 | 174.690 ns | 1.2486 ns | 1.1068 ns |         - |
+| IsValidFormula                | Len08_Mod_Pow        | Len08_Mod_Pow        |          7 |  11.598 ns | 0.0826 ns | 0.0732 ns |         - |
+| IsValidFormula                | Len08_Decimal_AddMul | Len08_Decimal_AddMul |          8 |   7.182 ns | 0.0198 ns | 0.0176 ns |         - |
+| IsValidFormula                | Len08_Whitespace     | Len08_Whitespace     |          8 |   9.357 ns | 0.0344 ns | 0.0305 ns |         - |
+| IsValidFormula                | Len16_Mod_Decimal    | Len16_Mod_Decimal    |         14 |  19.674 ns | 0.2431 ns | 0.2274 ns |         - |
+| IsValidFormula                | Len16_Pow_Decimal    | Len16_Pow_Decimal    |         15 |  18.292 ns | 0.1244 ns | 0.1163 ns |         - |
+| IsValidFormula                | Len16_Whitespace     | Len16_Whitespace     |         15 |  19.900 ns | 0.1600 ns | 0.1497 ns |         - |
+| IsValidFormula                | Len64_Mixed_02       | Len64_Mixed_02       |         57 |  83.376 ns | 1.4946 ns | 1.3980 ns |         - |
+| IsValidFormula                | Len64_Mixed_03       | Len64_Mixed_03       |         57 |  77.260 ns | 0.7014 ns | 0.5857 ns |         - |
+| IsValidFormula                | Len64_Mixed_01       | Len64_Mixed_01       |         64 |  96.102 ns | 0.9698 ns | 0.9072 ns |         - |
+| Calculate_With_IsValidFormula | Len08_Mod_Pow        | Len08_Mod_Pow        |          7 |  40.373 ns | 0.3572 ns | 0.3341 ns |         - |
+| Calculate_With_IsValidFormula | Len08_Decimal_AddMul | Len08_Decimal_AddMul |          8 |  20.343 ns | 0.0432 ns | 0.0404 ns |         - |
+| Calculate_With_IsValidFormula | Len08_Whitespace     | Len08_Whitespace     |          8 |  25.600 ns | 0.0560 ns | 0.0496 ns |         - |
+| Calculate_With_IsValidFormula | Len16_Mod_Decimal    | Len16_Mod_Decimal    |         14 |  58.015 ns | 0.4032 ns | 0.3771 ns |         - |
+| Calculate_With_IsValidFormula | Len16_Pow_Decimal    | Len16_Pow_Decimal    |         15 |  52.666 ns | 0.9085 ns | 0.8498 ns |         - |
+| Calculate_With_IsValidFormula | Len16_Whitespace     | Len16_Whitespace     |         15 |  54.239 ns | 0.2492 ns | 0.2209 ns |         - |
+| Calculate_With_IsValidFormula | Len64_Mixed_02       | Len64_Mixed_02       |         57 | 238.719 ns | 2.7885 ns | 2.6084 ns |         - |
+| Calculate_With_IsValidFormula | Len64_Mixed_03       | Len64_Mixed_03       |         57 | 218.079 ns | 3.0340 ns | 2.6896 ns |         - |
+| Calculate_With_IsValidFormula | Len64_Mixed_01       | Len64_Mixed_01       |         64 | 275.469 ns | 5.5425 ns | 5.6917 ns |         - |
